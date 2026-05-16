@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<!-- Wasn't sure how much citation we needed for HTML stuff, so I tried to mention anything new I found from outside sources! -->
+<!-- I also used a lot of comments in the main body to visually split things up. It made it easier for me to know what I was looking at when editing-->
+<head>
+    <title>How Community Built an Idol</title>
+</head>
+<style>
+    body {
+            margin: 0;
+            padding: 0;
+            background-color: #94d1d2;
+            color: #222222;
+            font-family: Georgia, serif;
+            line-height: 1.7;
+        }
+
+    h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+    h2 {
+            margin-top: 60px;
+            margin-bottom: 20px; 
+            font-size: 32px;
+            padding-left: 15px;
+        }
+    
+    h3 {
+            margin-top: 60px;
+            margin-bottom: 20px; 
+            font-size: 25px;
+            padding-left: 15px;
+        }
+
+    p {
+            margin-bottom: 25px;
+            font-size: 17px;
+        }
+
+    .by {
+            font-size: 15px;
+            color: #888888;
+            border-bottom: 2px solid #94d1d2; /*adds a border at the bottom, splits the top from the rest of the article. Found through W3 schools*/
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+    .article { 
+            /*a bit of organization, found from looking at the html of other sites*/
+            /*puts the article in the middle in its own box- might put a bg image in the gray space it leaves...*/
+            max-width: 850px;
+            margin: auto;
+            background-color: white;
+            padding: 50px;
+        }
+
+    .subtitle {
+            font-size: 19px;
+            color: #666666;
+            margin-bottom: 20px;
+        }
+
+    .image {
+            width: 100%;
+            border-radius: 10px;
+            margin: 30px 0 10px 0;
+        }
+
+    .caption {
+            font-size: 14px;
+            color: #777777;
+            margin-bottom: 30px;
+        }
+
+    /*Used W3 schools to help me figure out flex boxes after googling how to put text next to images*/
+    /*Kept having issues with the html grid, so this seemed to work better.*/
+    .intro {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+        
+    .intro-text {
+            flex: 1;
+        }
+    
+    .intro-image {
+        flex: 1;
+        text-align: center;
+        }
+
+    .intro-image img {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 10px;
+        }
+
+    .placeholder {
+        font-size: 30px;
+        line-height: 1.4;
+        font-weight: bold;
+        }
+
+    a {
+            color: #70b0b1;
+            text-decoration: none;
+        }
+
+    a:hover {
+            text-decoration: underline;
+        }
+
+    /* Formatting for the Japanese text block/translation bit*/
+    .jp-quote {
+        /*Just to make it stand out a little*/
+        margin-left: 40px;
+    }
+
+    .jp-text{
+        font-size: 20px;
+        font-weight: bold;
+        margin-bottom: 5px;
+        }
+
+    .jp-translation{
+        font-size: 15px;
+        color: #777777;
+        font-style: italic;
+        }
+
+    /*Same flex box thing for the example buttons next to my graph*/
+    .graph-box {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+        margin-top: 40px;
+        margin-bottom: 60px;
+        }
+        
+    .graph-graph {
+        flex: 1;
+        }
+    
+    .graph-buttons {
+        flex: 1;
+        text-align: center;
+        }
+
+    .tip{
+        font-size: 15px;
+        color: #777777;
+        font-style: italic;
+        padding-left: 15px;
+        }
+
+    
+    /*buttons - learned how to do this from W3 schools as well*/
+    /*early vocaloids*/
+    .b-miku {
+        background-color: #94d1d2;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-miku:hover {
+        background-color: #a8ebec;
+        }
+
+    .b-gumi {
+        background-color: #7cd282;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-gumi:hover {
+        background-color:#91f598;
+        }
+
+    .b-rin {
+        background-color:#fdd07c;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-rin:hover {
+        background-color:#ffdd9d;
+        }
+
+    .b-ia {
+        background-color:#ffb3bd;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-ia:hover {
+        background-color: #ffd1d7;
+        }
+
+    .b-luka {
+        background-color:#ff9191;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-luka:hover {
+        background-color:#ffb2b2;
+        }
+
+    /*new vocaloids*/
+
+    .b-teto {
+        background-color: #ff9191;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-teto:hover {
+        background-color:#ffa6a6;
+        }
+
+    .b-flower {
+        background-color:#a691b9;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-flower:hover {
+        background-color:#c9b0df;
+        }
+
+    .b-kafu {
+        background-color:#b2c7e2;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-kafu:hover {
+        background-color: #d0e4ff;
+        }
+
+    .b-yuki {
+        background-color:#e6b8af;
+        border: none;
+        color: rgb(0, 37, 37);
+        padding: 10px 24px; 
+        cursor: pointer; 
+        width: 50%;
+        display: block;
+        }
+
+    .b-yuki:hover {
+        background-color:#ffd5cd;
+        }
+        
+
+</style>
+
+<body>
+    <div class="article">
+        <h1>Hatsune Miku: How Community Built an Idol</h1>
+        <div class="subtitle">
+            The rise of the internet's most recognizable Vocaloid. 
+        </div>
+        <div class="by">
+            By Corey Geloso-Hamm
+        </div>
+
+        <!-- Top intro/image spot -->
+        <div class="intro">
+            <div class="intro-text">
+                <p>
+                    For most online in the current day, the name Miku is a well-known one.
+                    Even those who don’t recognize her by name often recognize her by design:
+                    her teal twin-tails are iconic enough on their own to be easily recognized.
+                </p>
+                <p>
+                    But for many that’s where their knowledge of Vocaloid starts and ends. 
+                    Their only knowledge on what Vocaloid is all based on just one robotic singer, 
+                    despite there actually being hundreds of Vocaloids out there to choose from! 
+                </p>
+            </div>
+            <div class="intro-image">
+                <img src="https://static.wikia.nocookie.net/vocaloid/images/5/50/Ofclboxart_cfm_Hatsune_Miku-illu.png/revision/latest/scale-to-width-down/1000?cb=20241115074835">
+            </div>
+        </div>
+
+        <!-- What is vocaloid/cont intro -->
+        <h2>What is Vocaloid?</h2>
+
+        <p>
+            Even just the technology behind Vocaloid is a mystery to many. Especially in older songs made using 
+            Vocaloids, it’s pretty obvious that the vocals aren’t being “sung” in the traditional sense. For one example, 
+            look at <a href="https://www.youtube.com/watch?v=zQ7xqGhdX30">this demo song</a> made using Hatsune Miku V2. 
+            Don’t let the naming scheme deceive you; V2 is Miku’s first ever voicebank, only called V2 due to it being 
+            made for the VOCALOID2 platform. When listening, one can hear a slight robotic edge that isn’t present in a human 
+            vocalist’s performance. But even when it’s obvious that the vocals aren’t being produced by an actual vocalist, the 
+            way that they are produced isn’t always clear to the casual listener. So just how does this technology work?
+        </p>
+        <p>
+            Vocaloids are what is known as a vocal synthesizer. “VOCALOID” itself is actually the name of 
+            <a href="https://www.vocaloid.com/en/">one popular vocal synthesizer software</a>, though the term came to be widely used 
+            as an umbrella term for vocal synths in general. The words “vocal synthesizer” already do a lot to paint a picture of how 
+            the technology works. The vocals are synthesized and essentially stitched together from a large collection of audio samples. 
+            These collections of audio samples are known as voicebanks. A voicebank is created in collaboration with a real vocalist, 
+            known as a voice provider, who is recorded singing individual consonant and vowel sounds.  These voicebanks are often given 
+            a name and even a character design to go with them for marketing purposes, with Miku being the most obvious example. Artists, 
+            often known as “producers” in Vocaloid spaces, are then able to purchase these voicebanks to use to create their own music. 
+            The voicebank gives them the voice; writing the lyrics and tuning the voice to get the desired sound is all up to the artist. 
+        </p>
+        <p>
+            With the rise of AI in recent years, these virtual singing voices sometimes cause confusion and questions of if they are AI. While 
+            some newer voice synthesis software use machine learning algorithms in combination with the voicebanks, 
+            <a href="https://www.slashgear.com/1522240/how-hatsune-miku-is-different-from-ai-voices/">Vocaloid is very different from how AI voices are created.</a>
+        </p>
+        <p>
+            Hatsune Miku is just one of many Vocaloids out there. She was first created in 2007 by 
+            <a href="https://www.crypton.co.jp/cfm/inquiry-aboutus_en">Crypton Future Media.</a> While now they are associated largely with 
+            Vocaloid, they were originally founded in 1995 and mainly imported audio products to Japan. Crypton actually released two other 
+            Vocaloids before Miku, that being MEIKO in 2004 and KAITO in 2006, but only really rose to popularity with their release of Miku. 
+            Crypton would go on to release three other voicebanks following Miku: Kagamine Rin and Len, sold as a set and released in 2007, 
+            and Megurine Luka, released in 2009. 
+        </p>
+        
+        <!-- Cryptonloids img -->
+        <div>
+            <img src="https://piapro.net/intl/images/p1031_bg_chara2.png">
+            <p class="tip">Crypton's Vocaloids. From left to right: Rin, Len, MEIKO, Miku, KAITO, Luka.</p>
+        </div>
+
+        <p>
+            But just why did Miku become so popular? Why has she become people’s first thought when they hear the word “Vocaloid?” To 
+            begin to unpack that, we first need to look at the early days of Vocaloid, where it all began. 
+        </p>
+
+        <!-- Start of NicoNico section -->
+        <h2>NicoNico and Collaborative Culture</h2>
+
+        <p>
+            The one website that would become instrumental to the growth of Vocaloid and the popularity of Miku is the Japanese video 
+            sharing website <a href="https://www.nicovideo.jp/">NicoNico</a>. NicoNico was created in 2006, and got its start primarily 
+            as a space for uploading derivative fan works based on anime. It is also where Japanese Vocaloid producers first started 
+            uploading their music. 
+        </p>
+        <p>
+            NicoNico stands out as unique immediately upon watching any video. Unlike YouTube and other video sites, the comments posted 
+            on a NicoNico video are not given their own separate section beneath the video player. Instead, comments are actually in the 
+            video, or rather displayed on top of it. These comments are also tied to the time in the video where the user left them. 
+            If a user leaves a comment at the 2-minute mark of a video, that comment will scroll across screen at 2 minutes in for other 
+            users as well. 
+        </p>
+        <p>
+            Take this video for example: <a href="https://www.nicovideo.jp/watch/sm43708803">the music video for Mesmerizer</a> by 32ki, 
+            uploaded to NicoNico in 2024. Most commonly, one can expect the comments on a video uploaded to NicoNico to be primarily in 
+            Japanese. However, the popularity of Vocaloid in English speaking countries in recent years as well as the uniqueness of 
+            NicoNico’s comments features draws English viewers to the more popular songs on the site; even when the same video is also 
+            uploaded to YouTube. Regardless, this is a good example of how these comments are linked to the time at which they are left 
+            at on the video. 
+        </p>
+        <p>
+            This comment format allows users to feel more as if they are participating within the video when they are commenting, rather 
+            than just being an outside observer. It also allows people to have conversations over time, and allows creators to see how people 
+            react to certain parts in the video. In some cases, creators will also use this as a way to interact with their viewers. 
+        </p>
+        <p>
+            For example, take <a href="https://www.nicovideo.jp/watch/sm42585649">the video for "HITO Mania"</a> by Sasuke Haraguchi. At 1:18, 
+            the text at the bottom of the screen reads:
+        </p>
+
+        <!--Popout text translation for HITO Mania-->
+        <div class="jp-quote">
+            <p class="jp-text">
+                よかったら＊←のコメントで埋めて欲しい
+            </p>
+            <p class="jp-translation">
+                Type a lot of asterisks to fill up the screen
+            </p>
+        </div>
+
+        <!-- NicoNico sect cont -->
+        <p>
+            Viewers did just that, filling the on-screen comments with a flood of asterisks. 
+        </p>
+        <p>
+            NicoNico also fosters an inherently collaborative environment. Not only does the site encourage viewers to participate in the videos 
+            themselves via the comments, but it also provides a space for fans to upload and discuss their own work. As mentioned before, the site 
+            originally became popular among anime fans, who would use it to upload their fanmade videos (oftentimes combining clips from anime 
+            with fanart and other ways of transforming the original work). 
+        </p>
+        <p>
+            <a href="https://doi.org/10.23860/MGDR-2018-03-04-03">A paper</a> published on the rise of Hatsune Miku cites this collaborative environment 
+            as one of the main driving factors behind what the authors call the “Hatsune Miku Phenomena.” Viewers are encouraged to participate in videos 
+            via the comments, and some will even come away from the videos wanting to create their own. These viewers then become creators themselves, 
+            which then perpetuates the spread further. 
+        </p>
+
+        <!-- SITE OF ORIGIN GRAPH-->
+        <div>
+            <h3>Site of Origin of Most Viewed Vocaloid Songs By Year</h3>
+            <iframe width="600" height="371" seamless frameborder="0" scrolling="no" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vSc6Cw4OhsfLbmu2yCd6qUiptHqYoCLDmTi_fAd2Q9Bn-SHxBk2GiJAYu6DiZCt2TiM9PRBjArQObdm/pubchart?oid=422467736&amp;format=image"></iframe>
+        </div>
+
+        <p>
+            Over the years, however, there has been a shift. While Vocaloid may have found its start on NicoNico, as it gained more notoriety with an 
+            international audiences the primary platform where it is found and shared shifted as well. By 2016 all songs were either exclusively 
+            uploaded to YouTube or were uploaded on the same day to YouTube and NicoNico. And while the NicoNico views only make up about 9% of the 
+            total views for songs  in this dataset, NicoNico still clearly has its place in Vocaloid. Most songs created by Japanese producers are still 
+            uploaded there; the ones represented in this graph that are uploaded to YouTube exclusively are all created by English producers. 
+        </p>
+        <p>
+            Despite the primary viewership now coming from YouTube, the collaborative aspect that started on NicoNico is still very much present in recent 
+            Vocaloid songs. Many producers provide a link to the instrumentals and even assets from their music videos (often labeled as “off-vocals” or “inst” 
+            and shared via file share websites such as Google Drive or Dropbox) in the description of their videos with the expectation that people may use it 
+            for derivative works of their own, such as covers and remixes. <a href="https://drive.google.com/drive/folders/1ken7wHHfUJ5MLUtkoRZF6H7svuir6kSM">This off-vocals folder</a>, 
+            for example, contains everything anyone could ever need in order to make a derivative work of Yoshida Yasei’s “<a href="https://www.youtube.com/watch?v=LLjfal8jCYI">Override</a>” 
+            – all provided in the description of the original video!
+        </p>
+        <p>
+            Unlike traditional music releases where usage and reproduction is tightly controlled by a label, this collaborative environment that 
+            started on NicoNico encourages the music it produces to evolve beyond its original creation. Fans create animations, remixes, dance 
+            routines, and covers, that can expose these songs to entirely new audiences. This is something that is especially true in a time where 
+            apps like TikTok are so popular, and Vocaloid music has increasingly been spread on these apps too in the form of fan creations. 
+        </p>
+        <p>
+            And the importance of fan labor when it comes to the spread of Miku and Vocaloid as a whole cannot be understated either. Once fans grabbed 
+            on to Miku, they essentially helped market her for free. Crypton created the voice, but fans and Producers really created her popularity. 
+            Every new song, remix, and meme created a larger audience that only helped her spread. 
+        </p>
+
+        <!-- Persistence sect -->
+        <h2>Persistent Popularity</h2>
+
+        <p>
+            One of the most interesting things about Miku in specific is her persistent popularity. With the growth of Vocaloid over the past decade, 
+            more and more voicebanks have been released. As new voicebanks are released and grow, others that were once popular take a backseat. 
+            Let’s take a look at who the most used Vocaloids were in the top songs by viewership 2010-2015 vs. 2020-2025. 
+        </p>
+
+        <!-- VOCALOIDS USED GRAPHS -->
+        <!-- Originally I had wanted to do tabs here, but it was giving me WAY too much trouble trying to set them up...-->
+        <div class="graph-box">
+            <div class="graph-graph">
+                <h3>Most Used Vocaloids of 2010-2015</h3>
+                <iframe width="600" height="371" seamless frameborder="0" scrolling="no" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRQ7oWzcZCVhLHp6wbKZDVNElqinFylJWD1C1bAZ_lH7uB6ir6Wh4N5Q9U2X5S1Szi1SjdG07lb8MgC/pubchart?oid=1553555818&amp;format=image"></iframe>
+            </div>
+            <div class="graph-buttons">
+                <a href="https://www.youtube.com/watch?v=eSW2LVbPThw" target="_blank">
+                    <button class="b-miku">Miku</button>
+                </a>
+                <a href="https://www.youtube.com/watch?v=cQKGUgOfD8U" target="_blank">
+                    <button class="b-gumi">GUMI</button>
+                </a>
+                <a href="https://www.youtube.com/watch?v=AqI97zHMoQw" target="_blank">
+                    <button class="b-rin">Rin</button>
+                </a>
+                <a href="https://www.youtube.com/watch?v=XogSflwXgpw" target="_blank">
+                    <button class="b-ia">IA</button>
+                </a>
+                <a href="https://www.youtube.com/watch?v=hC8KrIY8qT4" target="_blank">
+                    <button class="b-luka">Luka</button>
+                </a>
+            </div>
+        </div>
+        <div>
+            <div class="graph-box">
+                <div class="graph-graph">
+                    <h3>Most Used Vocaloids of 2020-2025</h3>
+                    <iframe width="600" height="371" seamless frameborder="0" scrolling="no" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRQ7oWzcZCVhLHp6wbKZDVNElqinFylJWD1C1bAZ_lH7uB6ir6Wh4N5Q9U2X5S1Szi1SjdG07lb8MgC/pubchart?oid=937462952&amp;format=image"></iframe>
+                <p class="tip">Hint: Click on a button to see that Vocaloid's top solo song!</p>
+                </div>
+                <div class="graph-buttons">
+                    <a href="https://www.youtube.com/watch?v=eSW2LVbPThw" target="_blank">
+                        <button class="b-miku">Miku</button>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=Soy4jGPHr3g" target="_blank">
+                        <button class="b-teto">Teto</button>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=dHXC_ahjtEE" target="_blank">
+                        <button class="b-flower">flower</button>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=2b1IexhKPz4" target="_blank">
+                        <button class="b-kafu">KAFU</button>
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=D6DVTLvOupE" target="_blank">
+                        <button class="b-yuki">Yuki</button>
+                    </a>
+                    </div>
+            </div>
+        </div>
+
+
+
+        <p>
+            While others lost popularity and were overtaken in the top spots by newer Vocaloids, only one actually grew in how many songs she was 
+            used in. Miku continues to be the most popular, and may even be growing still. And its not hard to see why. She’s recognizable. She was 
+            one of the first Vocaloids to gain major notoriety with a design attached to her voice, and producers will often use her likeness in 
+            their music videos when using her voicebank. Crypton intentionally left much of her personality undefined. Rather than being a character 
+            with a rigid canonical personality, Miku is capable of becoming whoever the producer wants for their creative vision.
+        </p>
+        <p>
+            Part of her longevity is likely in part thanks to this fact. Miku acts as a sort of blank slate. Crypton provided a design and a voice, 
+            but her personality and backstory is left completely up to creators and fans. Because of this, the possibilities with Miku feel endless, 
+            and she lends herself well to a community that thrives on reinventing original works.
+        </p>
+        <p>
+            Of the songs in my dataset where Miku was used for vocals and there was a character in the music video, 77% of that time the character 
+            shown was Miku. Her recognizable design creates a feedback loop: producers make music with Miku using her likeness, more people recognize her, 
+            more people create music using her likeness, and so on. 
+        </p>
+        <p>
+            Her popularity has even spawned real world events. <a href="https://mikuexpo.com/">Miku Expo</a> is one such event, where Miku and other Crypton 
+            Vocaloids perform “live” (in the form of holograms) in venues across the world. My own first exposure to Miku was 
+            <a href="https://youtu.be/jhl5afLEKdo?si=S7ix87e9mlVcreuZ">this video</a> of one of her live performances in 2010, which captivated my young mind 
+            with the usage of holograms. Though now kids don’t even have to go on YouTube to possibly run into Miku. She’s now got her own Fortnite skin, and 
+            has even done <a href="https://www.youtube.com/watch?v=C-7TIDIKc98&list=PL9T5BDm_rbInHiZdoyiKopG69U8qVswSN">collaborations with Pokémon</a>.
+        </p>
+        <p>
+            Miku’s notoriety also reinforced itself over time. With her already being so recognizable, new producers wanting to grow an audience are more 
+            likely to gravitate towards her. With fans already recognizing her face and voice, she becomes one of the easiest points of entry into Vocaloid 
+            production. This further perpetuates the cycle in which she is both the most recognizable Vocaloid and the most commonly used.
+        </p>
+
+        <!-- Continued growth sect -->
+        <h2>Continued Growth</h2>
+
+        <p>By now, Miku’s name is massive. And fans aren’t the only ones who have taken notice. Crypton themselves makes it no secret that they play favorites.</p>
+
+        <!-- CRYPTONLOID VB GRAPH-->
+        <div>
+            <iframe width="600" height="371" seamless frameborder="0" scrolling="no" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRQ7oWzcZCVhLHp6wbKZDVNElqinFylJWD1C1bAZ_lH7uB6ir6Wh4N5Q9U2X5S1Szi1SjdG07lb8MgC/pubchart?oid=1651870181&amp;format=image"></iframe>
+        </div>
+
+        <p>
+            Of all of Crypton’s Vocaloids, one clearly stands above the rest in terms of releases and updates. And this is just counting releases. 
+            Especially newer releases, such as Hatsune Miku V4X, come with multiple “tones” that give her singing a different overall feel. 
+            V4X comes with 5 of these: original, soft, solid, dark, and sweet. While they’re all recognizable as the same voice, they all have 
+            their own distinct sounds. 
+        </p>
+        <p>
+            One of the best ways to hear this is a side by side comparison, and thanks to Rishie-P 
+            <a href="https://www.youtube.com/watch?v=rQRlSJJ0OrI">we have just that</a>. 
+            They created a cover of DECO*27’s song “<a href="https://www.youtube.com/watch?v=kbNdx0yqbZE&list=RDkbNdx0yqbZE&start_radio=1">Monitoring</a>” 
+            in 2025, using all of her voicebanks available at the time (minus her official Chinese voicebank released in 2017). Crypton is far from done 
+            with Miku too. Just a month ago her latest voicebank, <a href="https://www.vocaloid.com/en/news/news_34/">Hatsune Miku V6</a>, was released 
+            for VOCALOID6. So far she is the only one of Crypton’s Vocaloids to receive an update for VOCALOID6, with no plans for any others announced yet. 
+        </p>
+        <p>
+            Given the current trends in Vocaloid music and her continued popularity, the hype around Miku is unlikely to die out anytime soon. At the 
+            time of writing, the most popular Vocaloid song by total view count across NicoNico and YouTube is 
+            "<a href="https://www.youtube.com/watch?v=19y8YTbvri8&list=RD19y8YTbvri8&start_radio=1">Mesmerizer</a>" by 32ki and features Hatsune 
+            Miku and Kasane Teto. It was released just two years ago in 2024, and currently sits at over 200 million views at the time of writing. 
+        </p>
+
+        <!-- Conclusion Sect -->
+        <h2>Conclusion</h2>
+        
+        <p>
+            While there are hundreds of Vocaloids out there, none have been able to capture the attention of the internet like Hatsune Miku. As 
+            soon as she was released she began a transformation from a musical software to a Vocaloid icon, one that is still ongoing today. 
+        </p>
+        <p>
+            Her rise was shaped not only by her creators at Crypton Future Medias, but also the online communities that embraced her. An early 
+            start on NicoNico gave fans a central place to gather, share their work, and build, and cemented Vocaloid as an inherently collaborative 
+            artform. As more creators adopted Miku’s voice and likeness, she expanded beyond NicoNico and onto more global platforms such as YouTube. 
+        </p>
+        <p>
+            Nearly two decades after her original release, Miku has become not only the most recognizable Vocaloid, but also an extremely recognizable 
+            figure in online pop-culture. With no shortage of new songs releasing constantly and her likeness being used everywhere, her audience only 
+            continues to grow. In a way she's managed to evolve past a music software and become a global icon. 
+        </p>
+
+    </div>
+
+</body>
